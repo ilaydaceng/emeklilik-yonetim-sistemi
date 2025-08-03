@@ -1,0 +1,39 @@
+package com.example.demo.controller;
+import org.springframework.web.bind.annotation.*;
+
+import com.example.demo.entity.Product;
+import com.example.demo.service.ProductService;
+
+import java.util.List;
+
+@CrossOrigin(origins = "http://localhost:3000")  //cors ayarı 
+@RestController
+@RequestMapping("/products")
+public class ProductController {
+
+    private final ProductService service;
+
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<Product> getAll() {
+        return service.getAll();
+    }
+
+    @GetMapping("/{id}")
+    public Product getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    public Product create(@RequestBody Product product) {
+        return service.save(product);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}

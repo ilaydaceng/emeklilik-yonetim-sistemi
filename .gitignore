@@ -1,0 +1,11 @@
+# Node.js / React için
+emeklilik-frontend/node_modules/
+emeklilik-frontend/.env
+
+# Java / Spring Boot için
+emeklilik-backend/target/
+emeklilik-backend/.idea/
+emeklilik-backend/*.iml
+emeklilik-backend/*.log
+emeklilik-backend/.env
+
